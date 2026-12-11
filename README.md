@@ -1,62 +1,51 @@
-# APROG Project
+# Web Aprog
 
-Генератор нового проєкту
+Стартовий шаблон для розробки фронтенд-застосунків на **aprog-js**, Vite й Tailwind CSS. CLI створює готовий проєкт із клієнтськими маршрутами, спільним станом, сторінками й DOM-компонентами.
 
-*require for dev*
+## Створити проєкт
 
-### NPM resource
+Потрібні Node.js 22.12 або новіша версія та npm.
 
-```shell
-https://www.npmjs.com/package/create-aprog-project
+```sh
+npx create-aprog-project my-app
+cd my-app
+npm ci
+npm run dev
 ```
 
-### Installation
+Без аргументу CLI запитує назву. Параметр `.` створює застосунок у поточній порожній папці, де може вже бути `.git`. Назва складається з малих латинських літер, цифр, дефісів і підкреслень. CLI зупиняється, якщо іменована папка існує або поточна папка містить інші файли.
 
-```shell
-npx uaproger/web-aprog
+## Структура застосунку
+
+| Шлях | Призначення |
+| --- | --- |
+| `src/js/app.js` | Ініціалізація aprog-js, перекладів, початкової конфігурації та клієнтського роутера |
+| `src/js/config/routes.js` | Маршрути й відповідні сторінки |
+| `src/js/core/Instance.js` | Спільний стан і значення за замовчуванням |
+| `src/js/helpers/connect.js` | Асинхронне читання налаштувань через `aprog.connect()` |
+| `src/js/pages/` | Сторінки, дії користувача й оновлення потрібних вузлів DOM |
+| `src/js/components/` | Компоненти інтерфейсу, навігація та модальні вікна |
+| `src/lang/`, `src/css/`, `public/site-config.json` | Переклади `uk/en/de`, стилі і публічні налаштування |
+
+Для переходів між сторінками шаблон використовує `router()` і `navi()`. Кнопка «Оновити налаштування» повторює запит і оновлює заголовок та акцент у поточному документі. Базовий акцент — `#043458`. У публічний JSON додавайте лише дані, доступні браузеру. У застосунку із серверним API тримайте облікові дані на сервері.
+
+## Зібрати застосунок
+
+```sh
+npm run build
+npm run preview
 ```
 
-### Used lib
+Vite складає статичний застосунок у `dist/`. Для прямого відкриття вкладених адрес налаштуйте статичний хостинг так, щоб клієнтські маршрути віддавали `index.html`. Застосунок включає приклад `/about`. Версія інтерфейсу читається з `package.json`.
 
-Сервіс Web APROG використовує допоміжну бібліотеку `aprog-js`, `tailwindcss` та інструмент побудови `vite`
+## Розробка CLI
 
-url aprog-js = `https://www.npmjs.com/package/aprog`
+```sh
+npm ci
+npm test
+npm pack --dry-run
+```
 
-url tailwindcss = `https://tailwindcss.com/`
+Щоб перевірити саме локальну версію генератора, запустіть `node /шлях/до/web-aprog/index.js my-app` із тимчасової папки. Генератор копіює шаблон і створює узгоджений `package-lock.json`. У згенерованій папці `.npmrc` вимикає lifecycle-скрипти залежностей.
 
-url vite = `https://vite.dev/`
-
-### Info
-
-Дякуємо, що обрали Web APROG – сучасний та швидкий інструмент для веб-розробки! Ми раді, що ви стали частиною спільноти, яка цінує продуктивність, ефективність та гнучкість у створенні веб-застосунків.
-
-Автор Web APROG – Олександр Задорожній, талановитий веб-розробник із України. Він створив цей інструмент, керуючись принципами чистого та оптимізованого коду JavaScript. Олександр має великий досвід у побудові ефективних фронтенд та бекенд рішень, і Web APROG – це результат його наполегливої роботи та бажання зробити розробку ще комфортнішою.
-
-Web APROG готовий допомогти вам у створенні швидких та сучасних проєктів. Експериментуйте, додавайте нові фічі та насолоджуйтесь процесом!
-
-Нехай ваші проєкти будуть успішними, код – чистим, а розробка приносить задоволення!
-
-### License
-MIT License
-
-Copyright (c) 2025 AlexProger
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-*&copy; AlexProger 2025*
+[Ліцензія MIT](LICENSE).
