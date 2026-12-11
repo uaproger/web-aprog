@@ -1,0 +1,14 @@
+{
+  "navigation": "Hauptnavigation",
+  "home": "Startseite",
+  "about": "Über das Projekt",
+  "intro": "Beginnen Sie mit den Einstellungen und fügen Sie eigene Seiten hinzu.",
+  "refresh": "Einstellungen aktualisieren",
+  "loading": "Wird geladen…",
+  "refreshed": "Einstellungen aktualisiert",
+  "refresh_error": "Die Einstellungen sind nicht verfügbar. Versuchen Sie es erneut.",
+  "not_found": "Seite nicht gefunden",
+  "details": "Details",
+  "version": "Version",
+  "close": "Schließen"
+}

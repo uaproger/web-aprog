@@ -1,4 +1,7 @@
 .vite/
 .idea/
 node_modules/
-package-lock.json
+.DS_Store
+*.log
+template/dist/
+template/.env*

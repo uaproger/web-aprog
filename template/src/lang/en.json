@@ -1,0 +1,14 @@
+{
+  "navigation": "Main navigation",
+  "home": "Home",
+  "about": "About",
+  "intro": "Start with the site settings and add your own pages.",
+  "refresh": "Refresh settings",
+  "loading": "Loading…",
+  "refreshed": "Settings updated",
+  "refresh_error": "Settings are unavailable. Try again.",
+  "not_found": "Page not found",
+  "details": "Details",
+  "version": "Version",
+  "close": "Close"
+}
